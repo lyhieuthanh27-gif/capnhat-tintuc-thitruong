@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketPulse AI v2.2 - Trang Tin tức Thị trường &amp; Xây dựng</title>
+  <title>MarketPulse AI v2.6 - Trang Đọc tin &amp; Quản trị Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script>
@@ -71,31 +71,28 @@
       </a>
 
       <!-- Search -->
-      <div class="relative flex-1 max-w-md">
+      <div class="relative flex-1 min-w-[140px] max-w-sm">
         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
-        <input id="globalSearch" type="search" placeholder="Tìm tin không dấu (vd: dau tu cong, vlxd, thep)..." class="w-full pl-9 pr-3 py-2 text-sm rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+        <input id="globalSearch" type="search" placeholder="Tìm tin không dấu..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
       </div>
 
       <!-- Desktop Tabs -->
       <nav id="topNavMenu" class="hidden md:flex items-center gap-1 text-sm font-medium shrink-0">
-        <button type="button" data-tab="news" class="nav-btn px-3 py-1.5 rounded-lg transition">Tin mới</button>
-        <button type="button" data-tab="ai" class="nav-btn px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1.5">
-          <span>AI &amp; SWOT</span>
-          <span id="navPriorityCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-bold leading-none">0</span>
-        </button>
-        <button type="button" data-tab="manage" class="nav-btn px-3 py-1.5 rounded-lg transition">Nguồn tin</button>
-        <button type="button" data-tab="settings" class="nav-btn px-3 py-1.5 rounded-lg transition">Cài đặt</button>
+        <button type="button" data-tab="news" class="nav-btn px-3 py-1.5 rounded-lg transition whitespace-nowrap">Tin mới</button>
       </nav>
 
       <!-- Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700" title="Tự động cập nhật tin RSS sau">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div id="adminCountdownWrap" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700" title="Tự động cập nhật tin RSS sau">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span id="countdownTimer" class="font-mono font-bold text-blue-600 dark:text-blue-400">05:00</span>
         </div>
         <button type="button" id="themeToggleBtn" onclick="App.toggleTheme()" class="p-2 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm" title="Chuyển sáng/tối">🌙</button>
-        <button type="button" id="refreshBtn" onclick="App.fetchLiveFeeds(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
+        <button type="button" id="refreshBtn" onclick="App.fetchLiveFeeds(true)" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition whitespace-nowrap">
           <span id="refreshBtnIcon">🔄</span><span class="hidden sm:inline">Cập nhật</span>
+        </button>
+        <button type="button" id="adminToggleBtn" onclick="App.openAdminAccess()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition whitespace-nowrap" title="Mở chế độ Quản trị Admin">
+          <span id="adminBtnIcon">🔒</span><span id="adminBtnLabel" class="hidden sm:inline">Admin</span>
         </button>
       </div>
     </div>
@@ -103,9 +100,7 @@
     <!-- Mobile Tabs Row -->
     <div id="mobileNavMenu" class="md:hidden border-t border-slate-200 dark:border-slate-800 px-3 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar text-xs font-semibold">
       <button type="button" data-tab="news" class="nav-btn shrink-0 px-3 py-1.5 rounded-full">Tin mới</button>
-      <button type="button" data-tab="ai" class="nav-btn shrink-0 px-3 py-1.5 rounded-full">AI &amp; SWOT</button>
-      <button type="button" data-tab="manage" class="nav-btn shrink-0 px-3 py-1.5 rounded-full">Nguồn tin</button>
-      <button type="button" data-tab="settings" class="nav-btn shrink-0 px-3 py-1.5 rounded-full">Cài đặt</button>
+      <button type="button" onclick="App.openAdminAccess()" class="shrink-0 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">🔒 Admin</button>
     </div>
 
     <!-- Category Bar (Báo điện tử) -->
@@ -126,7 +121,7 @@
     <div class="ticker-wrapper flex-1 overflow-hidden h-full flex items-center">
       <div id="tickerContent" class="ticker-track items-center gap-8 px-4 text-xs"></div>
     </div>
-    <div class="hidden sm:flex items-center gap-2 px-3 h-full bg-slate-800 text-slate-300 text-[11px] shrink-0 border-l border-slate-700">
+    <div id="adminTickerCountdownWrap" class="hidden items-center gap-2 px-3 h-full bg-slate-800 text-slate-300 text-[11px] shrink-0 border-l border-slate-700">
       <span>Tự quét:</span>
       <span id="tickerCountdown" class="font-mono font-semibold text-amber-300">05:00</span>
     </div>
@@ -177,6 +172,26 @@
     </div>
   </div>
 
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="font-bold text-base">Đăng nhập Quản trị (Admin)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Vui lòng nhập mã PIN để truy cập khu vực Quản trị.</p>
+        </div>
+        <button type="button" onclick="App.closeAdminModal()" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <form onsubmit="App.submitAdminLogin(event)" class="space-y-3">
+        <input id="adminPinInput" type="password" inputmode="numeric" required placeholder="Nhập mã PIN quản trị..." class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="App.closeAdminModal()" class="px-4 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Hủy</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="no-print fixed bottom-12 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
@@ -196,6 +211,7 @@
       searchQuery: '',
       confirmCallback: null,
       pendingTsvResult: null,
+      isAdminAuthenticated: false,
       state: {
         sectors: [],
         trustedSources: [],
@@ -206,7 +222,8 @@
           currentFocusSectorIds: ['sec_01', 'sec_05', 'sec_06', 'sec_07'],
           theme: 'light',
           matchAlertThreshold: 80,
-          autoRefreshEnabled: true
+          autoRefreshEnabled: true,
+          adminPinHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'
         }
       },
 
@@ -296,7 +313,7 @@
             }
           ],
           stats: { readCount: 0, refreshCountToday: 0, lastRefreshDate: today, lastSyncAt: new Date().toISOString() },
-          appSettings: { currentFocusSectorIds: ['sec_01', 'sec_05', 'sec_06', 'sec_07'], theme: 'light', matchAlertThreshold: 80, autoRefreshEnabled: true }
+          appSettings: { currentFocusSectorIds: ['sec_01', 'sec_05', 'sec_06', 'sec_07'], theme: 'light', matchAlertThreshold: 80, autoRefreshEnabled: true, adminPinHash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4' }
         };
       },
 
@@ -327,6 +344,7 @@
             savedStats.lastRefreshDate = today;
             savedStats.refreshCountToday = 0;
           }
+          if (parsed.appSettings && parsed.appSettings.adminPin) { delete parsed.appSettings.adminPin; }
           this.state = {
             sectors: Array.isArray(parsed.sectors) ? parsed.sectors : defaults.sectors,
             trustedSources: Array.isArray(parsed.trustedSources) ? parsed.trustedSources : defaults.trustedSources,
@@ -624,6 +642,80 @@
         setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 220); }, 3200);
       },
 
+      async sha256Hex(text) {
+        const data = new TextEncoder().encode(String(text || ''));
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+      },
+
+      openAdminAccess() {
+        if (this.isAdminAuthenticated) {
+          this.switchTab('manage');
+          return;
+        }
+        const modal = document.getElementById('adminLoginModal');
+        const input = document.getElementById('adminPinInput');
+        if (input) input.value = '';
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          setTimeout(() => input && input.focus(), 60);
+        }
+      },
+
+      closeAdminModal() {
+        const modal = document.getElementById('adminLoginModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      },
+
+      async submitAdminLogin(e) {
+        e.preventDefault();
+        const entered = (document.getElementById('adminPinInput').value || '').trim();
+        if (!entered) return;
+        try {
+          const enteredHash = await this.sha256Hex(entered);
+          const storedHash = String(this.state.appSettings.adminPinHash || '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4');
+          if (enteredHash === storedHash) {
+            this.isAdminAuthenticated = true;
+            this.closeAdminModal();
+            this.showToast('Đã mở quyền Quản trị (Admin).', 'success');
+            this.switchTab('manage');
+          } else {
+            this.showToast('Mã PIN không chính xác.', 'error');
+          }
+        } catch (err) {
+          console.error('Lỗi xác thực mã PIN:', err);
+          this.showToast('Không thể xác thực mã PIN trên trình duyệt này.', 'error');
+        }
+      },
+
+      logoutAdmin() {
+        this.isAdminAuthenticated = false;
+        this.showToast('Đã thoát chế độ Admin.', 'info');
+        this.switchTab('news');
+      },
+
+      renderAdminSubHeader(activeSubTab) {
+        const btnCls = (t) => `px-3.5 py-2 rounded-xl text-xs font-semibold transition ${activeSubTab === t ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+        return `
+          <div class="mb-5 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 text-[11px] font-bold mr-1">🛠️ CHẾ ĐỘ ADMIN</span>
+              <button type="button" onclick="App.switchTab('ai')" class="${btnCls('ai')}">🤖 AI &amp; SWOT</button>
+              <button type="button" onclick="App.switchTab('manage')" class="${btnCls('manage')}">📰 Quản lý Nguồn &amp; Lĩnh vực</button>
+              <button type="button" onclick="App.switchTab('settings')" class="${btnCls('settings')}">⚙️ Cài đặt &amp; Sao lưu</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="App.switchTab('news')" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium">← Về trang Đọc tin</button>
+              <button type="button" onclick="App.logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-semibold">Đăng xuất</button>
+            </div>
+          </div>
+        `;
+      },
+
       updateNavUI() {
         const threshold = Number(this.state.appSettings.matchAlertThreshold) || 80;
         const priCount = this.state.aiRecommendations.filter(r => r.matchScore >= threshold).length;
@@ -638,6 +730,30 @@
               : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`;
         });
+
+        const adminIcon = document.getElementById('adminBtnIcon');
+        const adminLabel = document.getElementById('adminBtnLabel');
+        const adminBtn = document.getElementById('adminToggleBtn');
+        if (adminIcon && adminLabel && adminBtn) {
+          const cdWrap = document.getElementById('adminCountdownWrap');
+          const rfBtn = document.getElementById('refreshBtn');
+          const tCdWrap = document.getElementById('adminTickerCountdownWrap');
+          if (this.isAdminAuthenticated) {
+            adminIcon.textContent = '🛠️';
+            adminLabel.textContent = 'Admin';
+            adminBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 text-xs font-bold transition whitespace-nowrap';
+            if (cdWrap) cdWrap.className = 'hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+            if (rfBtn) rfBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition whitespace-nowrap';
+            if (tCdWrap) tCdWrap.className = 'hidden sm:flex items-center gap-2 px-3 h-full bg-slate-800 text-slate-300 text-[11px] shrink-0 border-l border-slate-700';
+          } else {
+            adminIcon.textContent = '🔒';
+            adminLabel.textContent = 'Admin';
+            adminBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition whitespace-nowrap';
+            if (cdWrap) cdWrap.className = 'hidden';
+            if (rfBtn) rfBtn.className = 'hidden';
+            if (tCdWrap) tCdWrap.className = 'hidden';
+          }
+        }
 
         const catNav = document.getElementById('categoryNav');
         const catInner = document.getElementById('categoryBarInner');
@@ -683,9 +799,18 @@
         if (!container) return;
         switch (this.activeTab) {
           case 'news': container.innerHTML = this.viewNewsPortal(); break;
-          case 'ai': container.innerHTML = this.viewAi(); break;
-          case 'manage': container.innerHTML = this.viewManage(); break;
-          case 'settings': container.innerHTML = this.viewSettings(); break;
+          case 'ai':
+            if (!this.isAdminAuthenticated) { this.openAdminAccess(); this.activeTab = 'news'; container.innerHTML = this.viewNewsPortal(); }
+            else { container.innerHTML = this.renderAdminSubHeader('ai') + this.viewAi(); }
+            break;
+          case 'manage':
+            if (!this.isAdminAuthenticated) { this.openAdminAccess(); this.activeTab = 'news'; container.innerHTML = this.viewNewsPortal(); }
+            else { container.innerHTML = this.renderAdminSubHeader('manage') + this.viewManage(); }
+            break;
+          case 'settings':
+            if (!this.isAdminAuthenticated) { this.openAdminAccess(); this.activeTab = 'news'; container.innerHTML = this.viewNewsPortal(); }
+            else { container.innerHTML = this.renderAdminSubHeader('settings') + this.viewSettings(); }
+            break;
           default: container.innerHTML = this.viewNewsPortal();
         }
       },
@@ -751,7 +876,7 @@
                   </h1>
                   <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${this.escapeHtml(heroItem.summary)}</p>
                   <div class="flex items-center gap-3 pt-1 text-xs">
-                    <button type="button" onclick="App.analyzeNewsWithAi('${this.escapeHtml(heroItem.id)}')" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">🤖 Phân tích AI</button>
+                    ${this.isAdminAuthenticated ? `<button type="button" onclick="App.analyzeNewsWithAi('${this.escapeHtml(heroItem.id)}')" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">🤖 Phân tích AI</button>` : ''}
                     <button type="button" onclick="App.toggleSaveNews('${this.escapeHtml(heroItem.id)}')" class="font-medium ${heroItem.isSaved ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}">${heroItem.isSaved ? '★ Đã lưu' : '☆ Lưu tin'}</button>
                   </div>
                 </div>
@@ -801,7 +926,7 @@
                     <option value="all">Mọi nguồn</option>
                     ${this.state.trustedSources.map(s => `<option value="${this.escapeHtml(s.id)}" ${this.selectedSourceFilter === s.id ? 'selected' : ''}>${this.escapeHtml(s.name)}</option>`).join('')}
                   </select>
-                  <button type="button" onclick="App.openTsvModal()" class="hidden sm:inline-block px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">📋 Dán TSV</button>
+                  ${this.isAdminAuthenticated ? `<button type="button" onclick="App.openTsvModal()" class="hidden sm:inline-block px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">📋 Dán TSV</button>` : ''}
                 </div>
               </div>
 
@@ -832,7 +957,7 @@
                         <div class="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-xs pt-0.5 sm:pt-1">
                           <span class="sm:hidden text-slate-400">${this.formatTimeAgo(item.publishedAt)}</span>
                           <a href="${this.safeUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" onclick="App.trackRead()" class="hidden sm:inline font-semibold text-blue-600 dark:text-blue-400 hover:underline">Đọc bài gốc ↗</a>
-                          <button type="button" onclick="App.analyzeNewsWithAi('${this.escapeHtml(item.id)}')" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 font-medium">🤖 <span class="hidden sm:inline">Phân tích AI</span><span class="sm:hidden">AI</span></button>
+                          ${this.isAdminAuthenticated ? `<button type="button" onclick="App.analyzeNewsWithAi('${this.escapeHtml(item.id)}')" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 font-medium">🤖 <span class="hidden sm:inline">Phân tích AI</span><span class="sm:hidden">AI</span></button>` : ''}
                           <button type="button" onclick="App.toggleSaveNews('${this.escapeHtml(item.id)}')" class="ml-auto font-medium ${item.isSaved ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}">${item.isSaved ? '★ Đã lưu' : '☆ Lưu'}</button>
                         </div>
                       </div>
@@ -844,7 +969,8 @@
 
             <!-- Right Rail (1/3) -->
             <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28 min-w-0">
-              <!-- AI Picks -->
+              <!-- AI Picks (Chỉ hiện trong chế độ Admin) -->
+              ${this.isAdminAuthenticated ? `
               <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
                 <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
                   <h3 class="font-extrabold text-sm uppercase tracking-wide flex items-center gap-1.5"><span>🤖</span><span>Gợi ý AI nổi bật</span></h3>
@@ -867,6 +993,16 @@
                   }).join('')}
                 </div>
               </div>
+              ` : `
+              <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
+                <h3 class="font-extrabold text-sm uppercase tracking-wide">Đọc nhiều / Chuyên mục</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  ${this.state.sectors.map(s => `
+                    <button type="button" onclick="App.selectedSectorFilter='${this.escapeHtml(s.id)}';App.onlySavedFilter=false;App.renderAll();window.scrollTo({top:0,behavior:'smooth'})" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-blue-100 hover:text-blue-700 dark:hover:bg-blue-900/40 transition">${this.escapeHtml(s.name)}</button>
+                  `).join('')}
+                </div>
+              </div>
+              `}
 
               <!-- Mini Activity Counters (Thay cho Dashboard nặng) -->
               <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
@@ -885,10 +1021,10 @@
                     <div class="text-[10px] text-slate-500">Lượt quét</div>
                   </div>
                 </div>
-                <div class="flex gap-2 pt-1">
+                ${this.isAdminAuthenticated ? `<div class="flex gap-2 pt-1">
                   <button type="button" onclick="App.exportExcelWorkbook()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">📥 Excel</button>
                   <button type="button" onclick="App.exportCsvNews()" class="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">📄 CSV</button>
-                </div>
+                </div>` : ''}
               </div>
             </aside>
           </div>
@@ -1129,6 +1265,11 @@
                   <label class="block text-sm font-medium mb-1">Ngưỡng điểm ưu tiên Match Score (%)</label>
                   <input id="settingThreshold" type="number" min="50" max="95" value="${Number(s.matchAlertThreshold) || 80}" class="w-32 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
                 </div>
+                <div>
+                  <label class="block text-sm font-medium mb-1">Đổi mã PIN quản trị Admin</label>
+                  <input id="settingAdminPin" type="password" inputmode="numeric" maxlength="12" placeholder="Để trống nếu giữ nguyên" class="w-48 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+                  <p class="text-[11px] text-slate-500 mt-1">Mã PIN được băm an toàn bằng SHA-256 (không lưu dạng văn bản thường).</p>
+                </div>
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Lưu cài đặt</button>
               </form>
             </section>
@@ -1148,14 +1289,20 @@
         `;
       },
 
-      saveSettingsForm(e) {
+      async saveSettingsForm(e) {
         e.preventDefault();
         this.state.appSettings.autoRefreshEnabled = document.getElementById('settingAutoRefresh').checked;
         const th = Number(document.getElementById('settingThreshold').value);
         this.state.appSettings.matchAlertThreshold = Math.min(95, Math.max(50, isNaN(th) ? 80 : th));
+        const pinInput = document.getElementById('settingAdminPin');
+        const pinVal = (pinInput?.value || '').trim();
+        if (pinVal) {
+          this.state.appSettings.adminPinHash = await this.sha256Hex(pinVal);
+          if (pinInput) pinInput.value = '';
+        }
         this.saveState(true);
         this.updateNavUI();
-        this.showToast('Đã lưu cài đặt thành công.', 'success');
+        this.showToast(pinVal ? 'Đã lưu cài đặt và cập nhật mã PIN mới.' : 'Đã lưu cài đặt thành công.', 'success');
       },
 
       exportExcelWorkbook() {
